@@ -10,6 +10,7 @@
 <meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://onurbarut.github.io/">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Onur Barut’s blog" href="blog/feed.xml">
 
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="profile">
@@ -111,6 +112,7 @@
       <ul class="nav__links" role="list" data-nav>
         <li><a href="#now">Now</a></li>
         <li><a href="#building">Building</a></li>
+        <li><a href="blog/">Blog</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#highlights">Selected work</a></li>
         <li><a href="#experience">Experience</a></li>
@@ -150,6 +152,7 @@
       <ul data-nav role="list">
         <li><a href="#now">Now</a></li>
         <li><a href="#building">Building</a></li>
+        <li><a href="blog/">Blog</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#highlights">Selected work</a></li>
         <li><a href="#experience">Experience</a></li>
@@ -197,6 +200,7 @@
               Download CV
             </a>
             <a class="btn btn--ghost" href="#contact">Get in touch</a>
+            <a class="btn btn--ghost" href="blog/">Read the blog</a>
 
             <ul class="social" role="list">
               <li>
@@ -255,12 +259,12 @@
         <h2 class="section__title" id="now-title">Now</h2>
       </div>
       <div>
-        <p class="standfirst">A snapshot of what I’m building and sharing, updated <time datetime="2026-09-29">September 29, 2026</time>.</p>
+        <p class="standfirst">A snapshot of what I’m building and sharing, updated <time datetime="2026-12-14">December 14, 2026</time>.</p>
         <ul class="updates" role="list">
-          <li><span class="micro">Building</span><p><a href="#flipmap">FlipMap</a> — a web product built with Next.js and server-sent events.</p></li>
-          <li><span class="micro">Research</span><p><a href="#market-tooling">Market-structure tooling</a> — structural-arbitrage scanning and a five-pillar premarket scanner.</p></li>
-          <li><span class="micro">Exploring</span><p><a href="#ai-chemist">AI Chemist LLC</a> — vending pilots and hands-on product experimentation.</p></li>
-          <li><span class="micro">Sharing</span><p><a href="https://github.com/onurbarut/MSIT3103-GenAI-assignments">Graduate GenAI notebooks</a> — public exercises from the course I developed for Clark University.</p></li>
+          <li><span class="micro">Building</span><p>Working on live territory battles in <a href="#flipmap">FlipMap</a> and prototyping audience-driven games in <a href="#bidshovel">Bidshovel</a>.</p></li>
+          <li><span class="micro">Preparing</span><p>Getting the first <a href="#ai-chemist">AI Chemist</a> vending pilot ready, including a QR snack vote and a way to track what sells.</p></li>
+          <li><span class="micro">Producing</span><p>Prototyping a video workflow for <a href="#game-trade-ai">Game, Trade &amp; AI</a>, from source notes to charts, narration and draft cuts.</p></li>
+          <li><span class="micro">Writing</span><p>Starting a <a href="blog/">blog</a> about engineering, ideas I come across online, and hobby projects.</p></li>
         </ul>
       </div>
     </div>
@@ -273,27 +277,37 @@
         <h2 class="section__title" id="building-title">Building</h2>
       </div>
       <div>
-        <p class="standfirst">Beyond production ML: independent products, quantitative tooling and interactive experiments.</p>
+        <p class="standfirst">Side projects in interactive products, small business operations, media and market research.</p>
         <ul class="repos" role="list">
           <li class="repo reveal" id="flipmap">
             <h3>FlipMap</h3>
-            <p>A web product built with Next.js and server-sent events, extending my work on streaming systems into an independent product.</p>
-            <p class="repo__meta">Product engineering · Next.js · SSE</p>
-          </li>
-          <li class="repo reveal" id="market-tooling">
-            <h3>Kalshi structural-arbitrage scanner</h3>
-            <p>Quantitative tooling for investigating relationships between prediction markets and identifying structural pricing discrepancies.</p>
-            <p class="repo__meta">Market-structure research · Prediction markets</p>
-          </li>
-          <li class="repo reveal">
-            <h3>Five-pillar premarket scanner</h3>
-            <p>A premarket research scanner that organizes signals into a five-pillar framework for review.</p>
-            <p class="repo__meta">Quantitative tooling · Research workflow</p>
+            <p>A live map competition where votes and rallies shift territory between two sides. Server-sent events update the map, and archived battles can be replayed. Built for arenas in the U.S. and Türkiye.</p>
+            <p class="repo__meta">Next.js · PostgreSQL · Server-sent events</p>
           </li>
           <li class="repo reveal" id="ai-chemist">
             <h3>AI Chemist LLC</h3>
-            <p>An entrepreneurial venture exploring vending pilots, taking product experimentation beyond software.</p>
-            <p class="repo__meta">Entrepreneurship · Vending pilots</p>
+            <p>Preparing a first vending pilot with QR-based snack voting and requests. The operator tooling tracks inventory, sales and service so I can see what works at a single location.</p>
+            <p class="repo__meta">Small business · Vending pilot in preparation</p>
+          </li>
+          <li class="repo reveal" id="game-trade-ai">
+            <h3>Game, Trade &amp; AI</h3>
+            <p>A video studio experiment for U.S. and Turkish audiences. I’m building a local workflow that turns sourced research into scripts, charts, narration and reviewable draft cuts.</p>
+            <p class="repo__meta">Media production · Python · FFmpeg</p>
+          </li>
+          <li class="repo reveal" id="bidshovel">
+            <h3>Bidshovel</h3>
+            <p>A browser prototype for audience-driven games. Three simulated campaigns and a mechanic builder let me try different rules using simulated stakes.</p>
+            <p class="repo__meta">Interactive product · Simulation prototype</p>
+          </li>
+          <li class="repo reveal" id="alletogether">
+            <h3>AlleTogether</h3>
+            <p>Commerce tooling that brings seller-report review, listing checks and draft preparation into a local operator console alongside a Shopify storefront.</p>
+            <p class="repo__meta">Commerce operations · Shopify · Internal tooling</p>
+          </li>
+          <li class="repo reveal" id="market-tooling">
+            <h3>Market research tools</h3>
+            <p>A scanner for pricing discrepancies across related Kalshi markets and a separate premarket equities scanner that organizes signals into a five-pillar review.</p>
+            <p class="repo__meta">Market structure · Prediction markets · Equities</p>
           </li>
           <li class="repo reveal">
             <h3><a href="games/wizardic_quest/">Wizardic Quest</a></h3>
@@ -301,6 +315,23 @@
             <p class="repo__meta">HTML5 Canvas · ES modules · Playable prototype</p>
           </li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="blog" aria-labelledby="blog-title">
+    <div class="wrap section__grid">
+      <div class="section__head">
+        <h2 class="section__title" id="blog-title">Blog</h2>
+      </div>
+      <div>
+        <p class="standfirst">Notes from building software, following an idea from a post, or tinkering with a hobby project.</p>
+        <article class="post-preview">
+          <p class="post-meta micro"><time datetime="2026-12-14">December 14, 2026</time> <span>Game development</span></p>
+          <h3><a href="blog/wizardic-quest-hitboxes/">When the hitbox and the sprite disagree</a></h3>
+          <p>A small collision bug in Wizardic Quest exposed a mismatch between what the game showed and what its rules allowed.</p>
+        </article>
+        <a class="btn btn--ghost" href="blog/">All posts</a>
       </div>
     </div>
   </section>
@@ -985,7 +1016,7 @@
      ====================================================================== -->
 <footer class="site-footer">
   <div class="wrap">
-    <p>© 2026 Onur Barut · Last updated <time datetime="2026-09-29">September 2026</time> · Built with plain HTML/CSS/JS · <a href="https://github.com/onurbarut/onurbarut.github.io">Source on GitHub</a></p>
+    <p>© 2026 Onur Barut · Last updated <time datetime="2026-12-14">December 2026</time> · Built with plain HTML/CSS/JS · <a href="https://github.com/onurbarut/onurbarut.github.io">Source on GitHub</a></p>
   </div>
 </footer>
 

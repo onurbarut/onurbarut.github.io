@@ -1,4 +1,4 @@
-# onurbarut.github.io — a single static page; everything here is public.
+# onurbarut.github.io
 User-agent: *
 Allow: /
 

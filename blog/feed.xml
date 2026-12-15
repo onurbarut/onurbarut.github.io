@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Onur Barut’s blog</title>
+    <link>https://onurbarut.github.io/blog/</link>
+    <description>Notes on engineering, ideas worth a closer look, and projects built for fun.</description>
+    <language>en</language>
+    <atom:link href="https://onurbarut.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>When the hitbox and the sprite disagree</title>
+      <link>https://onurbarut.github.io/blog/wizardic-quest-hitboxes/</link>
+      <guid>https://onurbarut.github.io/blog/wizardic-quest-hitboxes/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 -0500</pubDate>
+      <category>Game development</category>
+      <description>A small collision bug in Wizardic Quest exposed a mismatch between what the game showed and what its rules allowed.</description>
+    </item>
+  </channel>
+</rss>

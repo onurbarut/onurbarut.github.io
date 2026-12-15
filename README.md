@@ -3,9 +3,7 @@
 Personal site for **Onur Barut, PhD** — Lead Machine Learning Engineer (Applied AI, GenAI & Search).
 Live at [onurbarut.github.io](https://onurbarut.github.io).
 
-A single static page (`index.html`) covering About, Now, Building, Selected work, Experience, Skills,
-Publications, Open source, Teaching, Games and Contact, plus the **Wizardic Quest** browser
-game under `games/`.
+A static portfolio (`index.html`), a blog under `blog/`, and the **Wizardic Quest** browser game under `games/`.
 
 ## No build step
 
@@ -20,8 +18,7 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-Prefer a server over opening `index.html` from the file system — the page works over `file://`
-too (every path is relative), but a server matches production.
+Use HTTP for local previews so directory URLs such as `/blog/` resolve to their `index.html` pages and the game’s modules load normally.
 
 Handy while testing: `?theme=light` or `?theme=dark` forces a palette for one page load,
 overriding both the saved choice and the OS preference. It is never written to storage.
@@ -29,8 +26,11 @@ overriding both the saved choice and the OS preference. It is never written to s
 ## Layout
 
 ```
-index.html                 the whole page
+index.html                 portfolio and latest blog post
 404.html                   not-found page, same styling
+blog/index.html            blog archive, newest first
+blog/<slug>/index.html     individual article
+blog/feed.xml              RSS feed
 assets/css/style.css       design tokens, light + dark palettes, print styles
 assets/js/main.js          theme toggle, mobile nav, scroll-spy, scroll reveals
 assets/img/onur.jpg        portrait
@@ -62,3 +62,10 @@ update its date, the footer and the homepage sitemap date together. Keep project
 claims grounded in confirmed details; add public product/repository links when
 available. Teaching dates describe past work until a new term is confirmed.
 The `/games/` landing page links to the playable Wizardic Quest prototype.
+
+## Adding a blog post
+
+1. Copy an existing `blog/<slug>/index.html` and choose a descriptive, stable slug. Update the title, description, canonical URL, article metadata, byline and date. The page uses the shared styles and theme toggle.
+2. Add a dated entry to the top of `blog/index.html` and `blog/feed.xml`. In the feed, use the canonical article URL as the link and GUID.
+3. Add the article URL to `sitemap.xml` and refresh the archive’s modification date. Update the homepage’s latest-post link, summary and date. Keep the Now and footer dates aligned with the homepage sitemap date when refreshing that snapshot.
+4. Preview the article, archive, feed and homepage locally. Check mobile layout, keyboard links and both themes before publishing.

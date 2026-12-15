@@ -997,7 +997,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 /* --------------------------------------------------------------------------
-   12. Teaching / Games — prose blocks
+   12. Teaching, games and blog
    -------------------------------------------------------------------------- */
 .prose {
   max-width: var(--measure);
@@ -1012,6 +1012,75 @@ img { max-width: 100%; height: auto; display: block; }
 /* The first game has no content above it, so its rule separates nothing. */
 .game:first-child { border-top: 0; padding-top: 0; }
 .game .actions { margin: var(--s-5) 0 0; }
+
+.writing,
+.writing__footer { max-width: calc(var(--measure) + 2 * var(--gutter)); }
+.writing { padding-block: var(--section-y); }
+
+.writing-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+.writing-nav a,
+.writing-nav__theme {
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+}
+.writing-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.writing-nav__theme {
+  width: auto;
+  padding-inline: var(--s-2);
+}
+
+.writing__header { margin-bottom: var(--s-7); }
+.writing__header h1 { text-wrap: balance; }
+.writing__header .hero__lead { max-width: none; }
+.writing__byline { color: var(--text-muted); font-size: var(--fs-sm); }
+.writing__link { color: var(--accent); text-decoration-color: var(--accent); }
+.writing__back {
+  display: block;
+  border-top: 1px solid var(--rule);
+  margin-top: var(--s-7);
+  padding-block: var(--s-3);
+}
+.writing__section-title { font-size: var(--fs-h3); margin-bottom: var(--s-4); }
+
+.post-list { list-style: none; }
+.post-preview {
+  border-top: 1px solid var(--rule);
+  padding-block: var(--s-4) var(--s-5);
+}
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-3);
+  margin-bottom: var(--s-2);
+}
+.post-meta span { color: var(--accent); }
+.post-preview h3 { font-size: var(--fs-h3); margin-bottom: var(--s-2); }
+.post-preview h3 a { text-decoration-color: var(--accent); }
+.post-preview > p:last-child { color: var(--text-muted); }
+
+.post-body h2 {
+  font-size: var(--fs-h3);
+  margin-block: var(--s-6) var(--s-3);
+}
+.post-body pre {
+  background: var(--bg-chip);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  font: var(--fs-xs)/1.6 var(--font-mono);
+  margin-block: var(--s-4);
+  overflow-wrap: anywhere;
+  padding: var(--s-4);
+  white-space: pre-wrap;
+}
+.post-body__links { padding-top: var(--s-2); }
 
 /* --------------------------------------------------------------------------
    13. Contact
