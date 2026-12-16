@@ -2,17 +2,21 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://onurbarut.github.io/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://onurbarut.github.io/blog/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://onurbarut.github.io/blog/btc-tracker-no-fill/</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://onurbarut.github.io/blog/wizardic-quest-hitboxes/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://onurbarut.github.io/games/</loc>

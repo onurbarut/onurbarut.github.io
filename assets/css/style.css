@@ -1080,6 +1080,26 @@ img { max-width: 100%; height: auto; display: block; }
   padding: var(--s-4);
   white-space: pre-wrap;
 }
+.post-body figure {
+  margin: var(--s-6) 0;
+  padding-block: var(--s-4);
+  border-block: 1px solid var(--rule);
+}
+.post-body figure svg {
+  display: block;
+  width: min(100%, 32rem);
+  margin: auto;
+  fill: currentColor;
+  font: 600 13px/1.3 var(--font-sans);
+  text-anchor: middle;
+}
+.post-body figcaption {
+  margin-top: var(--s-3);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+}
+.post-body figcaption strong { color: var(--accent-2); }
 .post-body__links { padding-top: var(--s-2); }
 
 /* --------------------------------------------------------------------------

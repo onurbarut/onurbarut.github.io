@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://onurbarut.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>The prediction was right. The trade never happened.</title>
+      <link>https://onurbarut.github.io/blog/btc-tracker-no-fill/</link>
+      <guid>https://onurbarut.github.io/blog/btc-tracker-no-fill/</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 -0500</pubDate>
+      <category>Data engineering</category>
+      <description>In BTC Tracker, a two-cent gap separates a correct forecast from a simulated trade. I replayed three quotes to find out what the logs should keep.</description>
+    </item>
+    <item>
       <title>When the hitbox and the sprite disagree</title>
       <link>https://onurbarut.github.io/blog/wizardic-quest-hitboxes/</link>
       <guid>https://onurbarut.github.io/blog/wizardic-quest-hitboxes/</guid>

@@ -56,20 +56,66 @@
       </header>
 
       <div class="prose post-body">
-        <p>In Wizardic Quest, a little Canvas game I built, a spell could pass through the edge of a monster without doing damage. The art made it look like a hit. The collision code accepted a smaller area. From the player’s seat, it felt like the game had ignored a good shot.</p>
+        <p>I gave the monsters in Wizardic Quest a small, undocumented advantage. A spell could clip the edge of a monster on screen and leave its health bar untouched. The monster had a perfectly good defense. Part of it existed only in the renderer.</p>
 
-        <h2>Give both sides the same dimensions</h2>
-        <p>The renderer draws each monster as a square centered on its position. Combat now checks the projectile’s center against a square of the same size. The side length grows with monster level, so a change to the size constants affects the drawing and the normal hit check together.</p>
+        <p>To see the disagreement, hold the shot still and change just the boundary that counts as a hit. The dot below marks the one point the combat code checks.</p>
+
+        <figure>
+          <svg viewBox="0 0 360 166" role="img" aria-labelledby="title1 desc1">
+            <title id="title1">One shot, two hitboxes</title>
+            <desc id="desc1">The shot passes above the smaller dashed box. It touches the top edge of the full sprite box.</desc>
+
+            <g fill="none" stroke="currentColor">
+              <path d="M180 10V154" opacity=".2"/>
+              <path d="M42 40h96v96H42z M222 40h96v96h-96z" opacity=".5"/>
+            </g>
+            <image href="../../games/wizardic_quest/assets/monster_lv1.png" x="42" y="40" width="96" height="96"/>
+            <image href="../../games/wizardic_quest/assets/monster_lv1.png" x="222" y="40" width="96" height="96"/>
+            <g fill="none" stroke="var(--accent-2)" stroke-width="2">
+              <rect x="57" y="55" width="66" height="66" stroke-dasharray="5 3"/>
+              <rect x="222" y="40" width="96" height="96"/>
+            </g>
+            <g fill="var(--accent)">
+              <path d="M9 39H90v2H9z M189 39h81v2h-81z"/>
+              <circle cx="90" cy="40" r="5"/><circle cx="270" cy="40" r="5"/>
+            </g>
+            <text x="90" y="20">Smaller box · miss</text><text x="270" y="20">Full box · hit</text>
+            <text x="180" y="158">Shot center 48 px above the monster’s center</text>
+          </svg>
+          <figcaption><strong>Figure 1.</strong> The same projectile grazes a level-one sprite in both panels. The dashed box illustrates the mismatch schematically. The solid box uses the current 96 × 96 px dimensions.</figcaption>
+        </figure>
+
+        <h2>Where does a hit end?</h2>
+        <p>I now give the renderer and combat code the same square. Its side starts at 96 pixels and grows by two pixels per level. For a player’s spell, the test after each movement step boils down to this:</p>
         <pre><code>const half = getMonsterSize(monster.level) / 2;
 const hit = Math.abs(shot.x - monster.x) &lt;= half
   &amp;&amp; Math.abs(shot.y - monster.y) &lt;= half;</code></pre>
-        <p>The square is a cheap approximation. It can count a hit in a transparent corner of the sprite, and a point check can still skip a target if a projectile moves far enough in one frame. The code also still calculates size in two places. If I revisit this, I’d start by sharing the geometry and testing a shot on the edge, one just outside it, and a larger monster.</p>
+        <p>That little equals sign matters. Aim through the horizontal midpoint of the sprite, 48 pixels above its center, and you hit. Move up one pixel and you miss. Try the second shot against a level-two monster and it hits again. The extra two pixels of width and height buy one pixel on each side.</p>
 
-        <h2>Make pickups a little more forgiving</h2>
-        <p>Essence, the item monsters can drop, uses a distance check around the wizard’s visible center. The threshold includes the size of the drop and a radius based on the wizard’s height. I wanted walking close to a drop to feel like picking it up. A little extra reach is welcome there.</p>
-        <p>I’d keep those choices explicit in the next prototype. Shots need a clear boundary the player can learn. Pickups can be generous enough that collecting something feels like part of moving through the arena.</p>
+        <p>The square still admits hits in transparent corners. And because the game samples the projectile after it moves, a fast enough spell can cross the entire box between checks. Matching dimensions solves the first problem I saw, with both of those limitations intact.</p>
 
-        <p class="post-body__links"><a href="../../games/wizardic_quest/">Play Wizardic Quest</a> · <a href="https://github.com/onurbarut/onurbarut.github.io/blob/main/games/wizardic_quest/combat.js">Read the collision code</a></p>
+        <h2>How close is close enough to pick something up?</h2>
+        <p>Monsters sometimes drop essence. I want to collect it in stride. Asking a wizard to parallel park over a small icon seems a little much.</p>
+        <p>Here I measure the distance between two centers. The wizard gets a reach of 45% of his 96-pixel height, measured from the visual center. The 48-pixel drop contributes half its width. Draw those allowances as radii and the pickup rule becomes visible.</p>
+
+        <figure>
+          <svg viewBox="0 0 360 200" role="img" aria-labelledby="title2 desc2">
+            <title id="title2">The pickup threshold</title>
+            <desc id="desc2">The wizard’s 43.2 pixel radius and the drop’s 24 pixel radius meet when their centers are 67.2 pixels apart.</desc>
+
+            <circle cx="122" cy="96" r="86.4" fill="var(--accent-2-wash)" stroke="var(--accent-2)" stroke-width="1.5"/>
+            <circle cx="256.4" cy="96" r="48" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+            <path d="M122 96H256.4 M208.4 90v12" stroke="currentColor"/>
+            <circle cx="122" cy="96" r="3"/><circle cx="256.4" cy="96" r="3"/>
+            <text x="122" y="60">Wizard</text><text x="256" y="78">Drop</text>
+            <text x="165" y="116">43.2 px</text><text x="232" y="116">24 px</text>
+          </svg>
+          <figcaption><strong>Figure 2.</strong> At 67.2 px the two circles just touch and the pickup succeeds. Moving the drop farther away in any direction from the wizard breaks contact.</figcaption>
+        </figure>
+
+        <p>There’s a useful test hidden in these pictures. Move a spell from the midpoint of the square’s top edge to its corner and it still hits. Move a drop sideways from the very top of the pickup circle and it immediately falls out of reach. I’d keep both cases as regression tests when I move the duplicated monster-size calculation into a shared function.</p>
+
+        <p class="post-body__links"><a href="../../games/wizardic_quest/">Play Wizardic Quest</a> · <a href="../../games/wizardic_quest/combat.js">Collision code</a> · <a href="../../games/wizardic_quest/constants.js">Dimensions</a></p>
       </div>
     </article>
     <a class="writing__link writing__back" href="../">← All posts</a>

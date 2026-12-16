@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The prediction was right. The trade never happened. — Onur Barut</title>
+  <meta name="description" content="In BTC Tracker, a two-cent gap separates a correct forecast from a simulated trade. I replayed three quotes to find out what the logs should keep.">
+  <meta name="author" content="Onur Barut">
+  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The prediction was right. The trade never happened.">
+  <meta property="og:description" content="In BTC Tracker, a two-cent gap separates a correct forecast from a simulated trade. I replayed three quotes to find out what the logs should keep.">
+  <meta property="og:url" content="https://onurbarut.github.io/blog/btc-tracker-no-fill/">
+  <link rel="canonical" href="https://onurbarut.github.io/blog/btc-tracker-no-fill/">
+  <link rel="alternate" type="application/rss+xml" title="Onur Barut’s blog" href="../feed.xml">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap"></noscript>
+  <script>
+    (function () {
+      try {
+        var theme = new URLSearchParams(location.search).get('theme');
+        if (theme !== 'light' && theme !== 'dark') theme = localStorage.getItem('ob-theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+        }
+      } catch (e) { /* CSS follows the system theme. */ }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Primary">
+      <a class="brand" href="../../">
+        <img src="../../assets/img/favicon.svg" alt="" width="22" height="22">
+        <span class="brand__name">Onur Barut</span>
+      </a>
+      <div class="writing-nav">
+        <a href="../">Blog</a>
+        <button class="icon-btn writing-nav__theme" id="theme-toggle" type="button">Theme</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap writing" id="main" tabindex="-1">
+    <article>
+      <header class="writing__header">
+        <p class="post-meta micro"><time datetime="2026-12-15">December 15, 2026</time> <span>Data engineering</span></p>
+        <h1 class="hero__name">The prediction was right. The trade never happened.</h1>
+        <p class="hero__lead">In BTC Tracker, a two-cent gap separates a correct forecast from a simulated trade. I replayed three quotes to find out what the logs should keep.</p>
+        <p class="writing__byline">By Onur Barut</p>
+      </header>
+
+      <div class="prose post-body">
+        <p>My favorite number in this BTC Tracker test is zero. The model’s stand-in picks the winning side. The simulated profit is zero cents. Both answers are correct, and I want my database to be able to explain why.</p>
+
+        <p>I built BTC Tracker to study 15-minute Bitcoin markets on Kalshi. One part of the project replays recorded quotes against a trading rule. To check the replay itself, I use a much smaller world. It lasts a few seconds, contains three quotes, and has the considerable advantage of doing exactly the same thing every time.</p>
+
+        <figure>
+          <svg viewBox="0 0 360 208" role="img" aria-labelledby="title1 desc1">
+            <title id="title1">Three offers above the entry cap</title>
+            <desc id="desc1">At one, two and three seconds the NO asks are 56, 55 and 55 cents. All exceed 53 cents.</desc>
+
+            <text x="26" y="18">Ask (¢)</text>
+            <g stroke="currentColor" opacity=".22"><path d="M46 43H340 M46 78H340 M46 113H340 M46 148H340"/></g>
+            <text x="24" y="48">56</text><text x="24" y="83">55</text><text x="24" y="118">54</text><text x="24" y="153">53</text>
+            <path d="M46 148H340" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="302" y="139" fill="var(--accent)">Entry cap</text>
+            <g fill="var(--accent-2)"><circle cx="82" cy="43" r="5"/><circle cx="192" cy="78" r="5"/><circle cx="302" cy="78" r="5"/></g>
+            <path d="M199 85h8 M203 85V148 M199 148h8" stroke="currentColor"/>
+            <text x="229" y="117">2¢</text>
+            <text x="82" y="171">1</text><text x="192" y="171">2</text><text x="302" y="171">3</text>
+            <text x="192" y="199">Test timestamp (seconds)</text>
+          </svg>
+          <figcaption><strong>Figure 1.</strong> Synthetic NO offers in BTC Tracker’s paper replay. The lowest ask first appears at 2 s, two cents above the cap. The gaps between dots represent unobserved time.</figcaption>
+        </figure>
+
+        <h2>What happened at the second quote?</h2>
+        <p>The test supplies a signal to buy one NO contract and fixes the eventual outcome at NO. The ask is the price a seller offers. My simulator takes the first observed ask at or below a preset ceiling, here 53¢.</p>
+        <p>The first offer is 56¢. At two seconds it drops to 55¢, then repeats. That last quote matters. If I update the best price on every tie, the log quietly moves the first sighting forward by a second.</p>
+        <p>So I keep the signal, mark it unfilled, leave the entry price empty, and record 55¢ at 2,000 milliseconds. A zero in the entry-price field would imply someone gave me a free contract. I appreciate the generosity, but it would complicate the accounting.</p>
+
+        <h2>Change one input and run it again</h2>
+        <p>I ran the same paper replay four times, raising the ceiling one cent at a time. Watch the entry time in the last two rows.</p>
+
+        <figure>
+          <svg viewBox="0 0 360 188" role="img" aria-labelledby="title2 desc2">
+            <title id="title2">Sensitivity to the entry cap</title>
+            <desc id="desc2">53 and 54 cents yield no entry. At 55 cents the replay enters at two seconds. At 56 cents it enters at one second.</desc>
+
+            <path d="M8 34H352 M8 108H352" stroke="currentColor" opacity=".25"/>
+            <text x="41" y="22">Cap</text><text x="172" y="22">Paper entry</text><text x="309" y="22">Net (¢)</text>
+            <g fill="var(--accent-2-wash)"><rect x="8" y="110" width="344" height="72" rx="5"/></g>
+            <text x="41" y="58">53¢</text><text x="172" y="58">No fill</text><text x="309" y="58">0</text>
+            <text x="41" y="94">54¢</text><text x="172" y="94">No fill</text><text x="309" y="94">0</text>
+            <g fill="var(--accent-2)">
+              <text x="41" y="132">55¢</text><text x="172" y="132">55¢ at 2 s</text><text x="309" y="132">+45</text>
+              <text x="41" y="168">56¢</text><text x="172" y="168">56¢ at 1 s</text><text x="309" y="168">+44</text>
+            </g>
+          </svg>
+          <figcaption><strong>Figure 2.</strong> Four replays of one synthetic path, varying only the cap. Net results assume one contract, a 100¢ NO settlement, zero fees and zero slippage. The two zeros correspond to no position.</figcaption>
+        </figure>
+
+        <p>At 55¢, the second quote qualifies. At 56¢, the first one already qualifies, so the replay pays a cent more. The simulator has to decide in timestamp order. Searching the whole window for the cheapest offer would give it a small but very convenient glimpse of the future.</p>
+
+        <h2>Which question does the log answer?</h2>
+        <p>A table of completed trades would lose the first two rows entirely. That’s fine for asking what I paid on entry. It’s a problem if I want to know how often a signal led to a position. For that question I need every eligible signal in the denominator, including the ones that went nowhere.</p>
+        <p>Even a complete signal log has a limit. I can say that none of these three observations met the 53¢ cap. I can’t say what happened between them. In a recorded session I’d want to see gaps in the feed alongside the best observed price before explaining a missed entry.</p>
+
+        <h2>Replay notes</h2>
+        <p>These are deterministic software checks on one invented sequence. There’s no estimate of strategy performance here. To reproduce the entry decisions, scan the asks <code>[56, 55, 55]</code> in order for each cap. Stop at the first qualifying price and subtract it from 100¢ for this winning outcome. If none qualifies, keep the entry empty and book zero. The test uses a 25¢ stop that never triggers and assumes an eligible quote fills immediately. It doesn’t model queue position or latency.</p>
+      </div>
+    </article>
+    <a class="writing__link writing__back" href="../">← All posts</a>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap writing__footer">
+      <p>© 2026 Onur Barut · <a href="../../#contact">Contact</a> · <a href="../feed.xml">RSS</a></p>
+    </div>
+  </footer>
+  <script src="../../assets/js/main.js" defer></script>
+</body>
+</html>
