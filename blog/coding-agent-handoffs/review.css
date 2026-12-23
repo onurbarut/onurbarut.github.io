@@ -1,0 +1,36 @@
+#route-lab {
+  width: min(100%, 32rem);
+  min-width: 0;
+  margin: 0 auto var(--s-3);
+  padding: 0;
+  border: 0;
+  font: 600 1rem/1.5 var(--font-sans);
+}
+#route-lab legend { margin-bottom: .5rem; color: var(--accent-2); }
+#route-lab label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding-block: .2rem;
+}
+#route-lab select {
+  width: 55%;
+  min-height: 44px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--text-muted);
+  border-radius: .4rem;
+  padding-inline: .45rem;
+}
+.post-body blockquote {
+  margin: var(--s-4) 0;
+  padding-left: 1em;
+  border-left: 3px solid var(--accent-2);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 360px) {
+  .post-body figure svg { font-size: 14.5px; }
+}

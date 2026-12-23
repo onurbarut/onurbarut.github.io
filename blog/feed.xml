@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://onurbarut.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>I stopped treating AI coding agents like chatbots</title>
+      <link>https://onurbarut.github.io/blog/coding-agent-handoffs/</link>
+      <guid>https://onurbarut.github.io/blog/coding-agent-handoffs/</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 -0500</pubDate>
+      <category>AI engineering</category>
+      <description>Three links to one article. How many ways can a team of AI agents get that wrong? I used this blog to test what a reviewer can catch.</description>
+    </item>
+    <item>
       <title>The prediction was right. The trade never happened.</title>
       <link>https://onurbarut.github.io/blog/btc-tracker-no-fill/</link>
       <guid>https://onurbarut.github.io/blog/btc-tracker-no-fill/</guid>
