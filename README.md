@@ -66,6 +66,19 @@ The `/games/` landing page links to the playable Wizardic Quest prototype.
 ## Adding a blog post
 
 1. Copy an existing `blog/<slug>/index.html` and choose a descriptive, stable slug. Update the title, description, canonical URL, article metadata, byline and date. The page uses the shared styles and theme toggle.
-2. Add a dated entry to the top of `blog/index.html` and `blog/feed.xml`. In the feed, use the canonical article URL as the link and GUID.
-3. Add the article URL to `sitemap.xml` and refresh the archive’s modification date. Update the homepage’s latest-post link, summary and date. Keep the Now and footer dates aligned with the homepage sitemap date when refreshing that snapshot.
-4. Preview the article, archive, feed and homepage locally. Check mobile layout, keyboard links and both themes before publishing.
+2. Create a public GitHub issue for the article following the format of [the first thread](https://github.com/onurbarut/onurbarut.github.io/issues/1). Keep the feedback CSS, script and section from the article template. Set the feedback link to the new issue URL and check that it opens the right thread.
+3. Add a dated entry to the top of `blog/index.html` and `blog/feed.xml`. In the feed, use the canonical article URL as the link and GUID.
+4. Add the article URL to `sitemap.xml` and refresh the archive’s modification date. Update the homepage’s latest-post link, summary and date. Keep the Now and footer dates aligned with the homepage sitemap date when refreshing that snapshot.
+5. Preview the article, archive, feed and homepage locally. Check mobile layout, keyboard links and both themes before publishing.
+
+## Reader feedback
+
+Readers sign in on GitHub to comment or react to the opening issue. The blog
+reads public counts and comments from the GitHub API as the section approaches
+the viewport. No token is stored on the site. The thread link also works when
+JavaScript is disabled or the API is rate-limited.
+
+The blog displays 👍 ❤️ 🎉 🚀 and up to ten recent user comments as plain text.
+It skips blank comments and bodies longer than 160 Unicode code points.
+GitHub accepts longer comments and other reactions. Moderate the original
+thread on GitHub, including deleting spam or locking a thread if needed.

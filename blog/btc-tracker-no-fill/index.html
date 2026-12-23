@@ -30,6 +30,8 @@
       } catch (e) { /* CSS follows the system theme. */ }
     })();
   </script>
+  <link rel="stylesheet" href="../../assets/css/feedback.css">
+  <script src="../../assets/js/feedback.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -115,6 +117,15 @@
         <p>These are deterministic software checks on one invented sequence. There’s no estimate of strategy performance here. To reproduce the entry decisions, scan the asks <code>[56, 55, 55]</code> in order for each cap. Stop at the first qualifying price and subtract it from 100¢ for this winning outcome. If none qualifies, keep the entry empty and book zero. The test uses a 25¢ stop that never triggers and assumes an eligible quote fills immediately. It doesn’t model queue position or latency.</p>
       </div>
     </article>
+    <section class="feedback" aria-labelledby="responses">
+      <h2 id="responses">Comments &amp; reactions</h2>
+      <p class="feedback__note">Sign in on GitHub to react to the opening post or leave a public comment. This page shows four reaction counts and up to ten recent comments of 160 characters or fewer.</p>
+      <noscript><p>Supported reactions: 👍 ❤️ 🎉 🚀</p></noscript>
+      <div class="feedback__reactions"></div>
+      <a class="btn btn--ghost feedback__thread" href="https://github.com/onurbarut/onurbarut.github.io/issues/1">Comment or react on GitHub ↗</a>
+      <p class="feedback__status" role="status"></p>
+      <ol role="list"></ol>
+    </section>
     <a class="writing__link writing__back" href="../">← All posts</a>
   </main>
 
