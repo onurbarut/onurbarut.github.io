@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://onurbarut.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Twice the apps, 2% more downloads</title>
+      <link>https://onurbarut.github.io/blog/first-million-without-an-audience/</link>
+      <guid>https://onurbarut.github.io/blog/first-million-without-an-audience/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 -0500</pubDate>
+      <category>Entrepreneurship</category>
+      <description>My side project FlipMap went from first commit to multiplayer in a day, and I still couldn’t find users. So I looked at how someone without an audience could reach a first million in revenue.</description>
+    </item>
+    <item>
       <title>I stopped treating AI coding agents like chatbots</title>
       <link>https://onurbarut.github.io/blog/coding-agent-handoffs/</link>
       <guid>https://onurbarut.github.io/blog/coding-agent-handoffs/</guid>
