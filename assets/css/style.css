@@ -1041,6 +1041,7 @@ img { max-width: 100%; height: auto; display: block; }
 .writing__header h1 { text-wrap: balance; }
 .writing__header .hero__lead { max-width: none; }
 .writing__byline { color: var(--text-muted); font-size: var(--fs-sm); }
+.writing__note { color: var(--text-muted); font-size: var(--fs-xs); margin-top: var(--s-2); max-width: 42rem; }
 .writing__link { color: var(--accent); text-decoration-color: var(--accent); }
 .writing__back {
   display: block;

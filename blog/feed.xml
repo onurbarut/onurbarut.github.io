@@ -7,6 +7,14 @@
     <language>en</language>
     <atom:link href="https://onurbarut.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>How the fun can a next-token generator have such intelligence and produce remarkable outcomes?</title>
+      <link>https://onurbarut.github.io/blog/next-token-generator/</link>
+      <guid>https://onurbarut.github.io/blog/next-token-generator/</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 -0500</pubDate>
+      <category>AI</category>
+      <description>I asked my AI agent to train a tiny one on 2,160 lines of numbers. It learned to complete lines it had never seen, and inside it was a clock.</description>
+    </item>
+    <item>
       <title>Twice the apps, 2% more downloads</title>
       <link>https://onurbarut.github.io/blog/first-million-without-an-audience/</link>
       <guid>https://onurbarut.github.io/blog/first-million-without-an-audience/</guid>
