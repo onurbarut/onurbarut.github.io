@@ -1,149 +1,87 @@
-# Wizardic Quest (Browser Prototype)
+# Wizardic Quest
 
-## Summary
-A lightweight pixel-art wizard arena prototype. Focus areas: responsive entity scaling via configurable constants, live daily quests, pickup & inventory loop, and iterative rendering/debug tooling. Pure HTML5 Canvas + ES Modules (no bundler) for fast iteration.
+A short pixel-art roguelite for the browser. Survive nine nights across three haunted lands, each guarded by a boss. A winning run is about six minutes of fighting, plus the time you spend choosing upgrades. Endless nights follow for anyone who wants them.
 
-## Key Features
-- Core Loop: Move, shoot projectiles, defeat monsters, gain XP & gold, level up.
-- Dynamic Scaling System:
-  * Configurable sizes in `constants.js`: `WIZARD_HEIGHT`, `MONSTER_BASE_SIZE`, `MONSTER_LEVEL_DELTA`, `SHOP_SIZE`, `ESSENCE_SIZE`.
-  * Wizard sprite auto-trim + scale cache (live rescale flag).
-  * Monsters & shop use runtime fallbacks; modifying constants then reloading reflects new sizes.
-  * Robust fallback + dynamic re-import if a constant is transiently `undefined` (helps with some browser caching / file:// quirks).
-- Monsters:
-  * Multiple levels (1–3) with per-level images (`assets/monster_lv*.png`).
-  * Level-based stats: HP, armor, attack speed/range, projectile vs melee types.
-- Combat:
-  * Player spell projectiles, monster melee/ranged attacks.
-  * Damage floating text, death handling, mitigation via armor.
-- Essence Drops & Inventory:
-  * Chance-based ground drops (essence) with configurable size + radial pickup detection.
-  * Visual pickup feedback & daily quest integration.
-- Daily Quests (auto-generated per real day): kill, collect, reach level; tracked & UI updated live.
-- UI / UX:
-  * Collapsible stats/quest panel (reduces playfield occlusion).
-  * Live stats updating (HP, ATK, ARM, Move Speed, Attack Speed) with integers displayed, internal precision stored (2 decimals for some progressive stats).
-  * On-screen size/debug overlay (toggle variable in `render.js`).
-- Visual Polish:
-  * Wizard health bar positioned above sprite; monster bars auto width.
-  * Floating text fade & leveling celebration.
-- Defensive Runtime Logic:
-  * Dynamic ES module re-import for constants recovery.
-  * Window stashing of last-known good constant values.
+- **Three staffs.** Ember throws long-range bolts, Rime sprays a slowing cone, Storm strikes at once and leaps between monsters. Each has its own Nova.
+- **Three lands.** The Clearing, icy Frostbarrow where you slide, and the Cinder Reach, whose lava burns you and most monsters.
+- **Eight monsters and three bosses**, all listed in the in-game bestiary.
+- **Fifteen boons and six fusions.** Hold two matching boons with three ranks between them and a fusion joins the next offer.
+- **The Grimoire.** Every night and boss leaves stardust, win or lose, which buys permanent perks.
+- **A daily trial.** Same lands, staff and twist for everyone that day, without perks, with a result to copy and share.
 
-## Recent Changes (Changelog)
-- Added configurable size constants (`WIZARD_HEIGHT`, `SHOP_SIZE`, `MONSTER_BASE_SIZE`, `MONSTER_LEVEL_DELTA`, `ESSENCE_SIZE`).
-- Implemented wizard sprite trimming + scalable cached rendering.
-- Added dynamic scaling & fallback system for monsters, shop, and essence drops.
-- Moved wizard health bar above sprite (consistent with monsters).
-- Expanded monster hitboxes to full rendered square (no projectile “ghost” pass-through).
-- Added level 2 and 3 monster sprites & adaptive drawing.
-- Essence drop size now configurable + enlarged radial pickup detection (no more edge “dodges”).
-- Live stat panel updates immediately on damage, pickup, XP gain, and level ups.
-- Added daily quest completion debug button.
-- Implemented floating text for damage, XP, level-up, and pickups.
-- Introduced collapsible UI panel to avoid covering play area.
-- Added fallback/dynamic import recovery for constants that were intermittently undefined in some load orders.
+Canvas 2D and plain ES modules. No libraries, no build step, and every sound is synthesised in the browser.
 
-## File Structure (Key)
-- `index.html` Landing menu.
-- `game.html` Main game canvas & UI container.
-- `constants.js` Centralized tunables / scaling constants.
-- `render.js` Camera, draw loop, wizard scaling pipeline, debug overlay.
-- `monsters.js` Monster assets, spawning, AI update (movement + attacks).
-- `combat.js` Projectile updates, collision, damage, drops, essence pickup.
-- `progress.js` XP/level logic + stats UI sync & precision clamping.
-- `inventory.js` Inventory rendering (essence icons).
-- `quests.js` Daily quest generation & tracking.
-- `state.js` Global game state container & helpers.
-- `style.css` UI styling & collapsible panel.
-- `assets/` Sprite images (wizard, monsters, essence).
+## Play
 
-## Running / Playing
-### Quick (no server)
-Open `webgame/game.html` (or `index.html` then start) directly in a modern desktop browser. (Some dynamic import fallback logs may appear when using `file://`.)
-
-### Recommended (local HTTP server)
 ```
-cd webgame
-python3 -m http.server 8080   # or: npx serve .
-# Navigate to: http://localhost:8080/game.html
+cd games/wizardic_quest
+python3 -m http.server 8080      # then open http://localhost:8080
 ```
-Why: Avoids certain caching / module timing quirks and enables consistent dynamic imports.
 
-### Controls
-- Move: WASD / Arrow Keys
-- Shoot: Left mouse click (aims to cursor)
+Browsers block ES modules on `file://`, so the game needs a local server.
 
-### Loop
-Defeat monsters → gain XP & gold → level up → complete daily quests → collect essence.
+| | Keyboard and mouse | Touch | Gamepad |
+|---|---|---|---|
+| Walk | WASD or arrows | Drag anywhere | Left stick |
+| Cast | Hold the mouse button, or hold J to auto-aim | Automatic | Right stick, or RT to auto-aim |
+| Blink (brief invulnerability) | Space or Shift | Blink button | A or LB |
+| Nova (damage, knockback, clears shots) | Q, E or right-click | Nova button | X or RB |
+| Forge and boons | 1 to 4, R to redraw | Tap | D-pad, A to choose |
+| Start the next night, pause, mute | Enter, Esc, M | On-screen buttons | Y, Start |
 
-## Development Workflow
-1. Edit constants in `constants.js` to tune sizes & pacing.
-2. Enable/disable debug overlay: toggle `SHOW_SIZE_DEBUG` (and `LIVE_WIZARD_RESCALE`) in `render.js`.
-3. Resize wizard / monsters / shop / essence by changing their constants then reload page (wizard can live-rescale every frame when flag is true).
-4. Use the debug daily quest completion button to accelerate testing of reward flows.
-5. Check console logs (`[WizardDebug:*]`, `[MonsterImg]`, `[WizardHeight]`) for scaling & asset load diagnostics.
+Pause also offers sound, music, screen shake and auto-aim settings. Screen shake starts off when the system asks for reduced motion.
 
-## Build / Deployment
-No build step required (plain ES modules). For deployment, host the `webgame/` directory on any static server / CDN. Optional optimization: pre-compress assets (PNG) & enable HTTP caching.
+## How it is put together
 
-## Configuration Reference (constants.js)
-- `WIZARD_HEIGHT`: Target rendered height after trimming.
-- `PLAYER_TARGET_HEIGHT`: Alias for compatibility (mirrors wizard height).
-- `SHOP_SIZE`: Square building footprint.
-- `MONSTER_BASE_SIZE` + `MONSTER_LEVEL_DELTA`: Size formula per monster level.
-- `ESSENCE_SIZE`: Pixel size (width=height) of essence drop & its pickup hitbox basis.
-- `SHOP_CENTER_X/Y`: World position of shop center.
+The simulation knows nothing about the page. `sim.js` advances a run by one fixed 1/60 s step and announces what happened through `events.js`. Rendering, particles, audio and the interface listen. That split is why the same code can run in Node, and why the game plays at the same speed on 60 Hz and 120 Hz screens.
 
-## Collision / Hitboxes
-- Monsters: Full square of their rendered size (centered at `(m.x, m.y)`).
-- Player projectiles: Point-square test vs monster bounding box.
-- Essence pickup: Radial overlap (wizard body radius + essence half-size) ensuring visual contact always collects.
-- Player HP bar anchored above trimmed sprite top for clarity.
+| Files | Job |
+|---|---|
+| `constants.js`, `state.js`, `map.js` | Dimensions, the run object, the three lands |
+| `player.js`, `projectiles.js`, `combat.js` | Movement, aiming, hits, loot |
+| `staffs.js` | How each staff casts, and its Nova |
+| `monsters.js`, `waves.js` | Bestiary, attack patterns, wave director |
+| `progress.js`, `boons.js`, `forge.js`, `quests.js` | Levels, boons and fusions, shop, daily quests |
+| `grimoire.js`, `trials.js` | Permanent perks, daily trial |
+| `render.js`, `paint.js`, `fx.js`, `icons.js` | Drawing, procedural scenery, particles, icons |
+| `releases.js`, `releases.html` | Version number and release notes |
+| `audio.js`, `input.js`, `ui.js`, `storage.js`, `main.js` | Sound, controls, screens, saves, main loop |
+| `bot.js` | Plays the title-screen demo and the balance runs |
 
-## Precision & Stats
-- Internal fractional increases (armor, move speed) stored at 2-decimal precision (see `clamp2` in `progress.js`). UI displays integers for readability.
+**One pixel grid.** The world is drawn at 0.8 art pixels per world pixel, then scaled up by a whole number. `tools/bake_sprites.py` converts the source art in `assets/` to that grid. The painted monsters are downsampled, limited to a small palette and outlined so that they match the pixel-art wizard. The slime, wraith, idol and cinder are drawn by the same script.
 
-## Debug Flags (in code)
-- `LIVE_WIZARD_RESCALE` (render.js): Forces wizard to recompute scaling each frame (tuning mode).
-- `SHOW_SIZE_DEBUG` (render.js): On-screen overlay of size diagnostics.
+**Hitboxes.** A spell hits when its centre is inside the square the renderer draws: 96 px plus 2 px per level, scaled up for bosses and down for the pieces of a slime. Pickup is a circle, 45% of the wizard's height plus half the drop. Both rules come from [this post](https://onurbarut.github.io/blog/wizardic-quest-hitboxes/) and are held in place by tests.
 
-## Known Limitations / Technical Debt
-- No persistence (progress resets on reload).
-- Simple pathing & no separation (monsters overlap each other / player).
-- Projectiles do not have sprite rotation / direction indicator.
-- No sound effects or music.
-- Balance passes minimal; XP & drop rates are placeholder.
+## Test and tune
 
-## Planned / TODO
-Short-term:
-- Add pause menu & toggle for debug overlay.
-- Monster variety: additional behaviors (dash, AoE).
-- Spell variants (cooldowns, damage types, area spells).
-- Gold sink: basic shop interactions (currently decorative only).
-- Essence usage: crafting or upgrades.
-- LocalStorage persistence (quests & inventory).
+```
+npm test                 # rules, plus 66 bot runs across every staff and trial
+npm run balance          # win rate, time and level for four bot skill levels
+node tests/balance.js 40 storm      # the same for one staff
+```
 
-Medium-term:
-- Equipment & rarity system (armor, wands, trinkets) with stat modifiers.
-- Boss / elite spawns with telegraphed attacks.
-- Wave or time-based escalation.
-- Particle effects for hits & pickups.
+Add `?debug` to the address for a frame counter and to keep saves untouched. With it, `&wave=9` starts at the last boss with upgrades to match (3 and 6 are the others), `&autoplay` lets the bot play, and `&seed=5` fixes the map. `seed` also works alone.
 
-Long-term / Stretch:
-- Mobile control scheme & responsive UI scaling.
-- Multi-spell loadout & hotkeys.
-- Save export/import.
-- Performance pass (offscreen canvas pooling, sprite atlasing).
+## Release a version
 
-## Contributing (Internal Dev Notes)
-- Keep new constants centralized in `constants.js` and reference dynamically (avoid hard-coded literals in loops).
-- When adding new sprite assets, consider trimming & caching similar to wizard if size variance matters.
-- Maintain defensive fallback pattern (`typeof C.X === 'number' ? ...`) if early-load race conditions appear.
+Every publish gets a version and notes that a player can understand.
 
-## License
-Prototype code: MIT (adjust or add NOTICE file if third-party assets introduced). Art assets currently assumed internal / placeholder.
+1. Add an entry at the top of `releases.js` and set the same `version` in `package.json`. A test fails when they disagree. Use the last number for fixes, the middle one for new content, and the first for a change that remakes the game or resets saves.
+2. Run `npm test`, then play a run in the browser.
+3. Commit and push to `main`. GitHub Pages deploys it.
+4. When the new version shows on the live title screen, publish the notes on GitHub:
 
----
-Enjoy building & experimenting! Adjust sizes in `constants.js` and reload to immediately feel the difference.
+```
+node tools/release_notes.js | gh release create wizardic-quest-v1.0.0 --target main --title "Wizardic Quest 1.0.0: Nine Nights" --notes-file -
+```
+
+## Known limits
+
+- Hitboxes are squares, so shots register in a sprite's transparent corners.
+- Monsters steer around rocks by sliding, without pathfinding.
+- Each monster has one frame. Hops, leans and squashes are computed.
+- Balance was tuned with bots, which aim better than people and choose boons at random.
+
+## Licence
+
+Code: MIT. Fonts: Jacquard 24 and Jersey 15, SIL Open Font License, included in `assets/fonts/`.

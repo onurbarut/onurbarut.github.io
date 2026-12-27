@@ -1,55 +1,125 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<title>Wizardic Quest</title>
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<meta name="description" content="Wizardic Quest — a tiny retro arena roguelite prototype: procedural maps, stat forging and adaptive monsters, in plain ES modules and Canvas." />
-<link rel="stylesheet" href="style.css" />
-<style>
-  body { overflow:auto !important; }
-  .landing-wrapper { max-width:760px; margin:42px auto; padding:0 22px 80px; }
-  h1 { font-size:48px; margin:0 0 12px; line-height:1; background:linear-gradient(90deg,#7fffd4,#4da6ff,#c19bff); -webkit-background-clip:text; color:transparent; }
-  .tagline { font-size:18px; color:#ccc; margin-bottom:28px; }
-  .cta { display:inline-block; background:#4da6ff; color:#111; padding:16px 34px; font-size:20px; text-decoration:none; font-weight:bold; border-radius:8px; box-shadow:0 0 0 2px #1a3a55 inset, 0 8px 18px -6px #000; transition:.2s background; }
-  .cta:hover { background:#70c0ff; }
-  .nav-links a { color:#9cf; margin-left:18px; text-decoration:none; font-size:14px; }
-  .feature-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:22px; margin:46px 0 10px; }
-  .card { background:#1a1f1a; padding:16px 16px 20px; border:1px solid #243; border-radius:8px; min-height:170px; position:relative; box-shadow:0 2px 6px #000 inset; }
-  .card h2 { margin:0 0 10px; font-size:17px; color:#9cf; font-weight:bold; }
-  footer { margin:70px 0 40px; font-size:12px; color:#555; text-align:center; }
-  .play-strip { background:#162116; padding:34px 24px 38px; border:1px solid #233; border-radius:10px; text-align:center; box-shadow:0 0 24px -8px #000 inset; }
-  .play-strip p { margin:0 0 22px; font-size:20px; }
-</style>
+  <meta charset="utf-8">
+  <title>Wizardic Quest</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Survive nine nights across three haunted lands. A short pixel-art wizard roguelite you can play in the browser, built with Canvas and plain ES modules.">
+  <meta name="theme-color" content="#0e0a1c">
+  <meta property="og:title" content="Wizardic Quest">
+  <meta property="og:description" content="Survive nine nights across three haunted lands. A short pixel-art wizard roguelite, playable in the browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://onurbarut.github.io/games/wizardic_quest/assets/cover.png">
+  <link rel="canonical" href="https://onurbarut.github.io/games/wizardic_quest/">
+  <link rel="icon" href="assets/sprites/essence.png">
+  <link rel="preload" href="assets/fonts/jersey15.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<div class="landing-wrapper">
-  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
-    <div style="font-size:14px; letter-spacing:1px; color:#6ac;">v0.1 Prototype</div>
-    <div class="nav-links">
-      <a href="monsters.html">Monsters</a>
-      <a href="game.html">Play</a>
-      <a href="README.md" target="_blank" rel="noopener">Docs</a>
+<body data-screen="title">
+<canvas id="game" aria-label="Wizardic Quest game view"></canvas>
+<div id="vignette"></div><div id="hurt"></div>
+<p id="load" role="status">Lighting the braziers</p>
+
+<div id="hud">
+  <div class="vitals panel">
+    <div class="lv" aria-label="Level"><span id="level">1</span></div>
+    <div class="bars">
+      <div class="meter hp"><i id="hpLag"></i><i id="hpFill"></i><span id="hpText"></span></div>
+      <div class="meter xp"><i id="xpFill"></i></div>
     </div>
+    <div class="purse"><span data-icon="gold" title="Gold"><span id="gold">0</span></span><span data-icon="essence" title="Essence"><span id="essence">0</span></span></div>
   </div>
-  <h1>Wizardic Quest</h1>
-  <div class="tagline">A tiny retro arena roguelite prototype. Level up, forge stats from Essence, and outlast adaptive monsters.</div>
-  <div class="play-strip">
-    <p>Ready to enter the arena?</p>
-    <a class="cta" href="game.html">Play Now</a>
+  <div id="boons"></div>
+
+  <div id="wave"><strong id="waveName"></strong><span id="waveInfo"></span><button type="button" id="next" data-act="next">Start now <kbd>Enter</kbd></button></div>
+  <div id="bossBar" hidden><strong id="bossName"></strong><div class="meter boss"><i id="bossFill"></i></div></div>
+
+  <div class="corner">
+    <span class="score" title="Score" id="score">0</span>
+    <button type="button" class="square" data-act="mute" aria-label="Toggle sound (M)"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 4h2V3h1V2h1V1h1v10H5v-1H4V9H3V8H1z"/><path class="waves" d="M8 4h1v4H8zM10 2h1v8h-1z"/></svg></button>
+    <button type="button" class="square" data-act="pause" aria-label="Pause (Esc)"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button>
   </div>
-  <div class="feature-grid">
-    <div class="card"><h2>Procedural Map</h2><p>Fresh tile layout every session for fast iteration and replayable testing.</p></div>
-    <div class="card"><h2>Stat Growth</h2><p>HP, Attack, Armor, Move Speed & Attack Speed scale via levels & forging.</p></div>
-    <div class="card"><h2>Daily Quests</h2><p>Short task loop: kill, collect, reach – for bonus XP & gold each day.</p></div>
-    <div class="card"><h2>Forging System</h2><p>Convert dropped Essence into permanent (session) stat boosts.</p></div>
-    <div class="card"><h2>Enemy Variety</h2><p>Melee chargers & ranged casters with tiered scaling & different tempos.</p></div>
-    <div class="card"><h2>Lightweight Code</h2><p>Pure ES Modules & Canvas. No build step. Easy to fork & extend.</p></div>
+
+  <section id="forge" class="panel" aria-label="Forge" hidden><h2>Forge</h2><div id="wares"></div></section>
+
+  <div class="spells">
+    <button type="button" id="blink" class="spell" data-icon="phase" tabindex="-1"><span class="count"></span><span class="spell__name">Blink <kbd>Space</kbd></span></button>
+    <button type="button" id="nova" class="spell" data-icon="echo" tabindex="-1"><span class="count"></span><span class="spell__name">Nova <kbd>Q</kbd></span></button>
   </div>
-  <footer>
-    Wizardic Quest Prototype &copy; 2025. MIT Licensed. <br>
-    <a href="monsters.html" style="color:#7abaff;">Monster Compendium</a> • <a style="color:#7abaff;" href="game.html">Jump In</a>
-  </footer>
+  <p id="tip" role="status"></p>
 </div>
+<div id="veil"></div>
+<div id="stick"><i></i></div>
+<div id="banner" role="status"><strong></strong><span></span></div>
+<p id="toast" role="status"></p>
+<p id="debug" hidden></p>
+
+<main id="titleScreen" class="screen" tabindex="-1">
+  <div class="title">
+    <h1>Wizardic<br>Quest</h1>
+    <p>Nine nights, three haunted lands. Pick a staff, fuse your spells, and outlast what comes out of the trees.</p>
+    <div class="row"><button type="button" class="btn btn--go" data-act="begin">New run</button><button type="button" class="btn" data-act="daily">Daily trial</button><button type="button" class="btn" data-act="grimoire" data-icon="dust">Grimoire <span id="dust">0</span></button></div>
+    <p id="best"></p>
+    <dl class="keys keys--mouse"><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Walk</dd><dt><kbd>Mouse</kbd></dt><dd>Aim, hold to cast</dd><dt><kbd>Space</kbd></dt><dd>Blink</dd><dt><kbd>Q</kbd></dt><dd>Nova</dd></dl>
+    <p class="keys--touch">Drag to walk. Spells aim themselves.</p>
+    <nav><a href="releases.html">What’s new in <span id="version"></span></a><a href="monsters.html">Bestiary</a><a href="https://github.com/onurbarut/onurbarut.github.io/tree/main/games/wizardic_quest">Source</a><a href="../../">Onur Barut</a></nav>
+  </div>
+</main>
+
+<section id="boonScreen" class="screen" tabindex="-1" role="dialog" aria-labelledby="boonTitle" hidden>
+  <h2 id="boonTitle">Choose a boon</h2><p id="boonSub"></p><div id="cards"></div>
+  <p id="hint"></p><button type="button" class="btn" id="reroll" data-act="reroll" hidden></button>
+</section>
+
+<section id="staffScreen" class="screen veil" tabindex="-1" role="dialog" aria-labelledby="staffTitle" hidden>
+  <h2 id="staffTitle">Choose a staff</h2><div id="staffs" class="cards"></div>
+  <button type="button" class="btn" data-act="back">Back</button>
+</section>
+
+<section id="dailyScreen" class="screen veil" tabindex="-1" role="dialog" aria-labelledby="dailyTitle" hidden>
+  <div class="panel sheet">
+    <h2 id="dailyTitle">Daily trial</h2>
+    <p class="trial"><b id="trialName"></b><span id="trialText"></span></p>
+    <p>You carry the <span id="trialStaff"></span>. Everyone gets the same lands and the same twist today. Grimoire perks don’t apply.</p>
+    <p id="trialBest" class="fine"></p>
+    <div class="row"><button type="button" class="btn btn--go" data-act="trial">Start the trial</button><button type="button" class="btn" data-act="back">Back</button></div>
+  </div>
+</section>
+
+<section id="grimoireScreen" class="screen veil" tabindex="-1" role="dialog" aria-labelledby="grimoireTitle" hidden>
+  <div class="panel sheet">
+    <div class="verdict"><h2 id="grimoireTitle">Grimoire</h2><p class="stash" data-icon="dust"><span id="dust2">0</span></p></div>
+    <p>Every night survived and every boss slain leaves stardust, win or lose. Spend it on help that lasts.</p>
+    <div id="perks"></div>
+    <div class="row"><button type="button" class="btn" data-act="back">Back</button></div>
+  </div>
+</section>
+
+<section id="pauseScreen" class="screen" tabindex="-1" role="dialog" aria-labelledby="pauseTitle" hidden>
+  <div class="panel sheet">
+    <h2 id="pauseTitle">Paused</h2>
+    <div class="row"><button type="button" class="btn btn--go" data-act="resume">Resume</button><button type="button" class="btn" data-act="retry">Restart</button><button type="button" class="btn" data-act="title">Quit to title</button></div>
+    <div class="toggles">
+      <button type="button" data-act="toggle" data-setting="sound">Sound effects</button>
+      <button type="button" data-act="toggle" data-setting="music">Music</button>
+      <button type="button" data-act="toggle" data-setting="shake">Screen shake</button>
+      <button type="button" data-act="toggle" data-setting="autoAim">Auto-aim and cast</button>
+    </div>
+    <h3>Today’s quests</h3><ul id="quests"></ul>
+    <p class="fine">Hold <kbd>J</kbd> to cast at the nearest monster without a mouse. <kbd>M</kbd> mutes. A gamepad works too: sticks to walk and aim, A to blink, X for Nova.</p>
+  </div>
+</section>
+
+<section id="endScreen" class="screen" tabindex="-1" role="dialog" aria-labelledby="endTitle" hidden>
+  <div class="panel sheet">
+    <div class="verdict"><div><h2 id="endTitle"></h2><p id="endText"></p></div><div class="rank"><span id="rank"></span><small>Rank</small></div></div>
+    <p id="record" hidden>New best score</p>
+    <dl id="endStats"></dl>
+    <p class="stash" data-icon="dust"><span>Stardust earned: <b id="earned">0</b></span></p>
+    <div class="row"><button type="button" class="btn btn--go" data-act="retry">Play again</button><button type="button" class="btn" id="endless" data-act="endless">Continue into endless nights</button><button type="button" class="btn" data-act="title">Title</button><button type="button" class="btn" id="share" data-act="share" hidden>Copy result</button></div>
+  </div>
+</section>
+<noscript><p class="noscript">Wizardic Quest needs JavaScript to run.</p></noscript>
+<script type="module" src="main.js"></script>
 </body>
 </html>

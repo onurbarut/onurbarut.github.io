@@ -1,27 +1,46 @@
-// quests.js
+// quests.js: three daily quests, the same for everyone on a given date, kept in localStorage.
 import { state } from './state.js';
 import { gainXP, gainGold } from './progress.js';
+import { emit } from './events.js';
+import { makeRng } from './utils.js';
+import { load, save } from './storage.js';
 
-export function resetDailies(){
-  const nowDay=Math.floor(Date.now()/86400000);
-  if(nowDay!==state.lastDailyReset){
-    state.lastDailyReset=nowDay;
-    state.dailyQuests=[
-      { id:'k10', type:'kill', target:10, progress:0, reward:{ xp:5, gold:20 }, title:'Defeat 10 critters' },
-      { id:'c3', type:'collect', target:3, progress:0, reward:{ xp:3, gold:10 }, title:'Find 3 essence (drops)' },
-      { id:'lvl2', type:'level', target:2, progress:()=> state.player.level>=2?1:0, dynamic:true, reward:{ xp:4, gold:15 }, title:'Reach level 2' }
-    ];
+const POOL = [
+  { id: 'k40', type: 'kill', target: 40, title: 'Slay 40 monsters' },
+  { id: 'howl', type: 'kill', kind: 'howler', target: 8, title: 'Slay 8 howlers' },
+  { id: 'hex', type: 'kill', kind: 'hexer', target: 10, title: 'Slay 10 hexers' },
+  { id: 'elite', type: 'kill', elite: true, target: 3, title: 'Slay 3 elites' },
+  { id: 'boss', type: 'kill', boss: true, target: 2, title: 'Slay 2 bosses' },
+  { id: 'wraith', type: 'kill', kind: 'wraith', target: 6, title: 'Lay 6 wraiths to rest' },
+  { id: 'fuse', type: 'fusion', target: 1, title: 'Fuse two boons' },
+  { id: 'ess', type: 'essence', target: 6, title: 'Gather 6 Essence' },
+  { id: 'gold', type: 'gold', target: 60, title: 'Collect 60 gold' },
+  { id: 'lvl', type: 'level', target: 6, title: 'Reach level 6' },
+  { id: 'clean', type: 'clean', target: 1, title: 'Clear a wave unharmed' },
+];
+export const QUEST_GOLD = 15;
+
+export const dayKey = (d = new Date()) => d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+
+export let dailies = [];
+export function loadDailies(day = dayKey()) {
+  const saved = load('dailies', null);
+  dailies = makeRng(day).shuffle(POOL).slice(0, 3)
+    .map(q => ({ ...q, progress: saved?.day === day ? saved.progress[q.id] || 0 : 0 }));
+  return dailies;
+}
+
+export function trackQuest(type, n, m) {
+  if (state.attract) return;
+  for (const q of dailies) {
+    if (q.type !== type || q.progress >= q.target) continue;
+    if (q.kind && m?.kind !== q.kind) continue;
+    if ((q.elite && !m?.elite) || (q.boss && !m?.boss)) continue;
+    q.progress = Math.min(q.target, type === 'level' ? Math.max(q.progress, n) : q.progress + n);
+    if (q.progress >= q.target) {
+      emit('quest', { title: q.title });
+      gainGold(QUEST_GOLD); gainXP(5);
+    }
+    save('dailies', { day: dayKey(), progress: Object.fromEntries(dailies.map(d => [d.id, d.progress])) });
   }
 }
-export function renderQuests(){
-  const qp=document.getElementById('questPanel');
-  qp.innerHTML='<b>Daily Quests</b><br>' + state.dailyQuests.map(q=>{
-    if(q._done){
-      return `<div class="quest done" data-q="${q.id}"><i>${q.title} - COMPLETE</i></div>`;
-    }
-    const prog=q.dynamic?(q.progress()*q.target):q.progress; const pct=Math.min(100, Math.floor((prog/q.target)*100));
-    return `<div class="quest" data-q="${q.id}">${q.title} - ${prog}/${q.target} (${pct}%)</div>`; }).join('');
-}
-export function completeQuest(q){ if(q._done) return; if(q.dynamic){ if(q.progress()<1) return; } else if(q.progress<q.target) return; q._done=true; const bonusXp=Math.ceil(q.reward.xp*0.25); gainXP(q.reward.xp + bonusXp); gainGold(q.reward.gold); state._questsDirty=true; state.floatingTexts.push({x:state.player.x,y:state.player.y-30,text:`Quest: +${q.reward.xp+bonusXp} XP`,color:'#88f',life:70}); }
-export function tickQuests(){ state.dailyQuests.forEach(q=>{ if(q.dynamic){ if(q.progress()>=1) completeQuest(q); } else if(q.progress>=q.target) completeQuest(q); }); }
-export function maybeRenderQuests(){ if(state._questsDirty){ renderQuests(); state._questsDirty=false; } }

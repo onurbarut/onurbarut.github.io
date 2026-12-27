@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>What’s new, Wizardic Quest</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Release notes for every version of Wizardic Quest.">
+  <link rel="icon" href="assets/sprites/essence.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="book">
+  <nav><a href="./">Play Wizardic Quest</a><a href="monsters.html">Bestiary</a></nav>
+  <h1>What’s new</h1>
+  <div id="releases"></div>
+</main>
+<script type="module">
+import { RELEASES } from './releases.js';
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+for (const r of RELEASES) {
+  const box = el('article', '', 'release'), when = el('time', new Date(`${r.date}T12:00`).toLocaleDateString('en-US', { dateStyle: 'long' })), meta = el('p', `Version ${r.version}, `, 'release__meta');
+  when.dateTime = r.date; meta.append(when); box.id = `v${r.version}`;
+  box.append(el('h2', r.title), meta, el('p', r.summary));
+  for (const [kind, list] of Object.entries(r.notes)) { const ul = el('ul'); ul.append(...list.map(n => el('li', n))); box.append(el('h3', kind), ul); }
+  document.getElementById('releases').append(box);
+}
+</script>
+</body>
+</html>
